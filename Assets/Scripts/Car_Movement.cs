@@ -7,8 +7,8 @@ using UnityEngine.SceneManagement;
 
 public class Car_Movement : MonoBehaviour
 {
-    public float thrustForce = 5f;
-    public float rotateSpeed = 5f;
+    public float thrustForce = 40f;
+    public float rotateSpeed = 80f;
     private float previousRotation = 0f;
     private float totalRotation = 0f;
     public int flipCount = 0;
@@ -47,24 +47,24 @@ public class Car_Movement : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.W))
         {
-            rb.AddForce(transform.right * thrustForce * sm.engineUpgradePublicMult);
+            rb.AddForce(transform.right * thrustForce * sm.engineUpgradePublicMult * Time.fixedDeltaTime);
         }
 
         if (Input.GetKey(KeyCode.S))
         {
-            rb.AddForce(transform.right * -thrustForce * sm.engineUpgradePublicMult);
+            rb.AddForce(transform.right * -thrustForce * sm.engineUpgradePublicMult * Time.fixedDeltaTime);
         }
     }
     public void RotatePlayer()
     {
         if (Input.GetKey(KeyCode.A))
         {
-            rb.AddTorque(rotateSpeed * 1.2f);
+            rb.AddTorque(rotateSpeed * 1.2f * Time.fixedDeltaTime);
         }
 
         if (Input.GetKey(KeyCode.D))
         {
-            rb.AddTorque(-rotateSpeed);
+            rb.AddTorque(-rotateSpeed * Time.fixedDeltaTime);
         }
     }
     public void StopPlayer()

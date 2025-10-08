@@ -29,7 +29,7 @@ public class Round_Manager : MonoBehaviour
     private Car_Movement car_movement;
     
     //constants
-    private float gas_rate = 0.1f;
+    private float gas_rate = 2f;
     private float momentary_distance = 0f;
     private float gas = 100f;
     private int earned_cash = 0;
@@ -85,7 +85,7 @@ public class Round_Manager : MonoBehaviour
 
             else if(gas > 0f)
             {
-                gas -= gas_rate / shop_manager.fuelUpgradePublicMult;
+                gas -=  Time.fixedDeltaTime * (gas_rate / shop_manager.fuelUpgradePublicMult);
                 gas_ui.value = gas;
             }
             else
@@ -102,12 +102,12 @@ public class Round_Manager : MonoBehaviour
         max_distance = 0f;
         earned_cash = 0;
         distance_traveled = 0;
-        distance_label_round.text = "Total Distance Traveled: 0";
 
         //reset ui
         restart_ui.rootVisualElement.style.display = DisplayStyle.None;
         shop_ui.rootVisualElement.style.display = DisplayStyle.None;
         round_ui.rootVisualElement.style.display = DisplayStyle.Flex;
+        distance_label_round.text = "Total Distance Traveled: 0";
 
         //reset player and short pause
         body.GetComponent<Rigidbody2D>().gravityScale = 0;

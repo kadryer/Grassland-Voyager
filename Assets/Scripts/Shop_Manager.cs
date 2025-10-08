@@ -13,7 +13,7 @@ public class Shop_Manager : MonoBehaviour
     private int fuelUpgradeLevel = 0;
     private float fuelUpgradeCost = 5f;
     private float fuelUpgradeCostMult = 1.53f;
-    private float fuelUpgradeEffectMult = 1.2f;
+    private float fuelUpgradeEffectMult = 1.15f;
     public float fuelUpgradePublicMult = 1f;
 
     private int engineUpgradeLevel = 0;
@@ -55,7 +55,7 @@ public class Shop_Manager : MonoBehaviour
         fuel_upgrade_cost.text = "Cost: " + fuelUpgradeCost;
         engine_upgrade_cost.text = "Cost: " + engineUpgradeCost;
 
-        CloseShop();
+        shop_ui.rootVisualElement.style.display = DisplayStyle.None;
     }
 
     // Update is called once per frame
@@ -76,7 +76,7 @@ public class Shop_Manager : MonoBehaviour
     }
     public void AccumulateCash(int earned_cash)
     {
-        cashEarned += earned_cash * 100;
+        cashEarned += earned_cash;
         total_cash.text = "Cash: " + cashEarned;
     }
 
